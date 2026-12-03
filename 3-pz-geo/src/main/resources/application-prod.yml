@@ -1,0 +1,14 @@
+# Профіль prod: PostgreSQL з docker-compose.yml (порт 5436). Дані переживають перезапуск.
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5436/places}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: validate    # у проді Hibernate лише ВАЛІДУЄ схему, створює її Liquibase
+  liquibase:
+    contexts: prod          # без dev → демо-датасет НЕ вантажиться
+  h2:
+    console:
+      enabled: false

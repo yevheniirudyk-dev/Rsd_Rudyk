@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Мої місця — карта</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <style>html, body, #map { height: 100%; margin: 0; }</style>
+</head>
+<body>
+<div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    // Карта з точками з GET /places/geojson (бонус ПЗ-3)
+    const map = L.map('map').setView([49.8419, 24.0315], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+    fetch('/places/geojson')
+        .then(r => r.json())
+        .then(data => {
+            const layer = L.geoJSON(data, {
+                onEachFeature: (f, l) => l.bindPopup(
+                    `<b>${f.properties.name}</b><br>${f.properties.address}<br><i>${f.properties.category ?? ''}</i>`)
+            }).addTo(map);
+            if (data.features.length) map.fitBounds(layer.getBounds(), {padding: [30, 30]});
+        });
+</script>
+</body>
+</html>

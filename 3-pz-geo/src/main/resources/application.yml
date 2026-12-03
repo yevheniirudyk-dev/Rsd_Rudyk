@@ -1,0 +1,30 @@
+# Профіль за замовчуванням (dev): H2 у пам'яті + демо-датасет.
+# «Прод»: PostgreSQL з docker-compose → запуск із профілем prod (див. application-prod.yml):
+#   docker compose up -d
+#   mvn spring-boot:run -Dspring-boot.run.profiles=prod
+spring:
+  datasource:
+    url: jdbc:h2:mem:places;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: none        # схемою керує Liquibase, не Hibernate
+    show-sql: false
+    open-in-view: false
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    contexts: dev           # у dev вантажимо демо-датасет (changeSet context="dev")
+  h2:
+    console:
+      enabled: true         # http://localhost:8080/h2-console
+
+nominatim:
+  base-url: "https://nominatim.openstreetmap.org"
+  # ПРАВИЛО Nominatim: обов'язковий СВІЙ User-Agent із контактом. Без нього блокують (403).
+  # Задай власний email через змінну оточення NOMINATIM_USER_AGENT.
+  user-agent: "${NOMINATIM_USER_AGENT:student-places-app/1.0 (contact change-me@example.com)}"
+
+places:
+  # раз на годину пробуємо догеокодувати місця, збережені без координат
+  regeocode-cron: "0 0 * * * *"

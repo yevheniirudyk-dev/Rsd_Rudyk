@@ -1,0 +1,13 @@
+# Приклад локального конфігу. Скопіюй у application-local.yaml (він у .gitignore) і заповни.
+spring:
+  mail:
+    username: your.account@gmail.com
+    password: "xxxx xxxx xxxx xxxx"   # Gmail App Password, НЕ основний пароль
+
+attendance:
+  sheet:
+    spreadsheet-id: 1AbCdEfGhIjKlMnOpQrStUvWxYz0123456789
+  mail:
+    recipients: dean@example.com,head@example.com
+    curators:
+      "[КН-11]": curator-kn11@example.com

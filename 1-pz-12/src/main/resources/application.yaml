@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: attendance-report
+  # Локальні секрети (SMTP-пароль тощо) можна покласти в application-local.yaml (він у .gitignore)
+  config:
+    import: optional:classpath:application-local.yaml
+  mail:
+    # Gmail: потрібен App Password (Google Account → Security → 2-Step Verification → App passwords)
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${MAIL_SMTP_AUTH:true}
+      mail.smtp.starttls.enable: ${MAIL_STARTTLS:true}
+      mail.smtp.connectiontimeout: 10000
+      mail.smtp.timeout: 10000
+      mail.smtp.writetimeout: 10000
+
+attendance:
+  sheet:
+    # id таблиці — частина URL між /d/ та /edit
+    spreadsheet-id: ${SPREADSHEET_ID:put-your-spreadsheet-id-here}
+    # аркуш і діапазон: перший рядок — заголовок (Група | ПІП | дати...)
+    range: ${SHEET_RANGE:Відвідуваність!A1:AZ}
+    # JSON-ключ сервіс-акаунта. НЕ комітити! (у .gitignore)
+    credentials-path: ${GOOGLE_CREDENTIALS_PATH:classpath:google-credentials.json}
+    application-name: attendance-report
+  report:
+    # щодня (пн–пт) о 08:30 — 6 полів: сек хв год день міс день_тижня
+    cron: ${REPORT_CRON:0 30 8 * * MON-FRI}
+    zone: Europe/Kyiv
+    # TODAY — за сьогодні, WEEK — поточний тиждень (пн–нд), MONTH — поточний місяць, ALL — уся таблиця
+    period: ${REPORT_PERIOD:WEEK}
+    run-on-startup: ${REPORT_RUN_ON_STARTUP:false}
+  mail:
+    from: ${MAIL_FROM:${MAIL_USERNAME:}}
+    # кілька отримувачів через кому
+    recipients: ${REPORT_RECIPIENTS:}
+    subject: "Звіт про відсутність студентів"
+    html: true
+    # куратори: отримують звіт лише по своїй групі (бонус). Ключ групи — у квадратних дужках:
+    # curators:
+    #   "[КН-11]": curator-kn11@example.com
+    #   "[КН-12]": curator-kn12@example.com
+
+logging:
+  level:
+    com.example._pz12: INFO
