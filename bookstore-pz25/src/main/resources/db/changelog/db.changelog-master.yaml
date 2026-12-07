@@ -1,0 +1,23 @@
+# Головний набір змін Liquibase (master changelog).
+#
+# Це ЄДИНА «точка входу» для міграцій: Spring Boot читає саме цей файл і застосовує все,
+# що сюди включено, у заданому порядку. Самі зміни винесено в окремі файли (include):
+# один файл = одна зміна.
+#
+# Кожен застосований changeSet Liquibase записує в службову таблицю DATABASECHANGELOG
+# (з контрольною сумою), тому повторний запуск НЕ застосовує його вдруге. Змінювати вже
+# застосований changeSet НЕ можна (checksum не збігатиметься) — лише додавати нові файли.
+databaseChangeLog:
+  - include:
+      file: db/changelog/changes/001-create-books.yaml
+  - include:
+      file: db/changelog/changes/002-seed-books.yaml
+  - include:
+      file: db/changelog/changes/003-view-and-function.yaml
+  # --- Заняття 2.5: НОВІ changeSet'и (наявні 001–003 не змінюємо — інакше зламається checksum) ---
+  - include:
+      file: db/changelog/changes/004-fts-search-vector.yaml
+  - include:
+      file: db/changelog/changes/005-create-publishers.yaml
+  - include:
+      file: db/changelog/changes/006-assign-publishers.yaml
