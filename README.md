@@ -6,3 +6,4 @@
 |---|---|---|
 | ПЗ 1.3 | Самостійний CRUD власної сутності (`Book`, книгарня) | [bookstore-pz13](bookstore-pz13) |
 | ПЗ 1.5 | Тести (Mockito, `@WebMvcTest`) і глобальна обробка помилок для `Book` | [bookstore-pz15](bookstore-pz15) |
+| ПЗ 2.3 | `Book` у PostgreSQL (JPA + Liquibase), пагінація і сортування, VIEW і функція | [bookstore-pz23](bookstore-pz23) |

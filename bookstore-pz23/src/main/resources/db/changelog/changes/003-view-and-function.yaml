@@ -1,0 +1,36 @@
+# Зміна 003 (ОГЛЯДОВО) — SQL-view (VIEW) і збережена функція.
+#
+# Міграцією можна створювати не лише таблиці, а й VIEW та збережені ФУНКЦІЇ.
+# Застосунок читає їх нативними запитами (@Query(nativeQuery = true)).
+databaseChangeLog:
+  - changeSet:
+      id: 003-create-discounted-view
+      author: rudyk
+      changes:
+        # View «книги зі знижкою»: книги дешевші за 250 грн, з ціною -20%.
+        # VIEW — збережений іменований запит, який читається як звичайна таблиця.
+        - createView:
+            viewName: books_discounted
+            replaceIfExists: true
+            selectQuery: >-
+              SELECT id, title, author, price,
+                     ROUND(price * 0.8, 2) AS discount_price,
+                     cover_url
+              FROM books
+              WHERE price < 250
+
+  - changeSet:
+      id: 003-create-count-function
+      author: rudyk
+      changes:
+        # Збережена функція: кількість книг автора (без урахування регістру).
+        - createProcedure:
+            dbms: postgresql
+            procedureName: count_books_by_author
+            procedureBody: |
+              CREATE OR REPLACE FUNCTION count_books_by_author(a text)
+              RETURNS bigint
+              LANGUAGE sql
+              AS $$
+                SELECT count(*) FROM books WHERE lower(author) = lower(a);
+              $$;

@@ -1,0 +1,25 @@
+# PostgreSQL для застосунку Bookstore (практичне заняття 2.3).
+# Запуск:   docker compose up -d
+# Зупинка:  docker compose down            (том лишається — дані зберігаються)
+# Скинути:  docker compose down -v         (видалити том разом із даними)
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: bookstore-postgres
+    environment:
+      POSTGRES_DB: bookstore
+      POSTGRES_USER: bookstore
+      POSTGRES_PASSWORD: bookstore
+    ports:
+      - "5432:5432"
+    volumes:
+      - bookstore-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # контейнер вважається "healthy", лише коли БД готова приймати підключення
+      test: ["CMD-SHELL", "pg_isready -U bookstore -d bookstore"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  bookstore-pgdata:
