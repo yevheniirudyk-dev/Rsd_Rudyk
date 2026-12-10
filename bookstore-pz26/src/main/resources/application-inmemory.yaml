@@ -1,0 +1,11 @@
+# Профіль inmemory: застосунок працює БЕЗ PostgreSQL — як у Модулі 1.
+# Запуск: ./mvnw spring-boot:run -Dspring-boot.run.profiles=inmemory
+# Вмикається InMemoryBookRepository + BookSeeder; БД, JPA і Liquibase вимкнено.
+# Демонструє DIP: змінилась лише реалізація BookRepository, сервіс і контролер ті самі.
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.jpa.JpaRepositoriesAutoConfiguration
+      - org.springframework.boot.autoconfigure.liquibase.LiquibaseAutoConfiguration

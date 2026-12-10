@@ -1,0 +1,10 @@
+# Профіль для демонстрації N+1 (заняття 2.5): друкує кожен SQL-запит Hibernate у консоль.
+# Запуск: ./mvnw spring-boot:run -Dspring-boot.run.profiles=sqllog
+logging:
+  level:
+    org.hibernate.SQL: debug
+spring:
+  jpa:
+    properties:
+      hibernate:
+        format_sql: false

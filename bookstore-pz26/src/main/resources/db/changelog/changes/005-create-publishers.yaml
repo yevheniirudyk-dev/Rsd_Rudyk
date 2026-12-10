@@ -1,0 +1,61 @@
+# Зміна 005 — таблиця видавництв і зв'язок books.publisher_id. Заняття 2.5.
+#
+# Книга → видавництво: @ManyToOne (багато книг одного видавництва).
+# Відповідність сутностям (ddl-auto=validate):
+#   publishers         -> @Entity @Table(name = "publishers")
+#   books.publisher_id -> @ManyToOne @JoinColumn(name = "publisher_id")
+databaseChangeLog:
+  - changeSet:
+      id: 005-create-publishers
+      author: rudyk
+      changes:
+        - createTable:
+            tableName: publishers
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: city
+                  type: varchar(255)
+
+        # стовпець-зв'язок у books (nullable: книга може бути без видавництва)
+        - addColumn:
+            tableName: books
+            columns:
+              - column:
+                  name: publisher_id
+                  type: bigint
+        - addForeignKeyConstraint:
+            constraintName: fk_books_publisher
+            baseTableName: books
+            baseColumnNames: publisher_id
+            referencedTableName: publishers
+            referencedColumnNames: id
+        # індекс під JOIN і фільтр ?publisher=
+        - createIndex:
+            indexName: idx_books_publisher_id
+            tableName: books
+            columns:
+              - column:
+                  name: publisher_id
+
+        # 6 стартових видавництв
+        - insert: {tableName: publishers, columns: [{column: {name: id, valueNumeric: 1}}, {column: {name: name, value: "Видавництво Старого Лева"}}, {column: {name: city, value: "Львів"}}]}
+        - insert: {tableName: publishers, columns: [{column: {name: id, valueNumeric: 2}}, {column: {name: name, value: "А-БА-БА-ГА-ЛА-МА-ГА"}}, {column: {name: city, value: "Київ"}}]}
+        - insert: {tableName: publishers, columns: [{column: {name: id, valueNumeric: 3}}, {column: {name: name, value: "Фоліо"}}, {column: {name: city, value: "Харків"}}]}
+        - insert: {tableName: publishers, columns: [{column: {name: id, valueNumeric: 4}}, {column: {name: name, value: "Клуб Сімейного Дозвілля"}}, {column: {name: city, value: "Харків"}}]}
+        - insert: {tableName: publishers, columns: [{column: {name: id, valueNumeric: 5}}, {column: {name: name, value: "Наш Формат"}}, {column: {name: city, value: "Київ"}}]}
+        - insert: {tableName: publishers, columns: [{column: {name: id, valueNumeric: 6}}, {column: {name: name, value: "Віват"}}, {column: {name: city, value: "Харків"}}]}
+        - sql:
+            sql: "ALTER TABLE publishers ALTER COLUMN id RESTART WITH 7"

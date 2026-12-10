@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: bookstore
+
+  # Підключення до PostgreSQL (БД піднімається через docker-compose.yml).
+  # Значення можна перевизначити змінними оточення.
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/bookstore}
+    username: ${SPRING_DATASOURCE_USERNAME:bookstore}
+    password: ${SPRING_DATASOURCE_PASSWORD:bookstore}
+    driver-class-name: org.postgresql.Driver
+
+  # Схему й стартові дані створює Liquibase (міграції), а не Hibernate.
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+  jpa:
+    hibernate:
+      # validate — Hibernate НЕ створює і не змінює таблиці, а лише ПЕРЕВІРЯЄ, що схема,
+      # створена Liquibase, відповідає сутностям (інакше застосунок не стартує).
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+    open-in-view: false   # вимикаємо OSIV (антипатерн): сесія не тримається на весь HTTP-запит
+
+  # Пагінація: обмежуємо максимальний розмір сторінки, щоб ?size=1000000 не вивантажив усю БД.
+  data:
+    # Заняття 2.6: MongoDB для рецензій. Схеми/міграцій немає — колекція створюється при першому записі.
+    mongodb:
+      uri: ${SPRING_DATA_MONGODB_URI:mongodb://localhost:27017/bookstore}
+      auto-index-creation: true   # створити індекс @Indexed(bookId)
+    web:
+      pageable:
+        max-page-size: 100
+
+server:
+  port: 8080

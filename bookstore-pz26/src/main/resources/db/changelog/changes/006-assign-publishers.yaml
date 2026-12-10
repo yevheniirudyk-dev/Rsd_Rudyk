@@ -1,0 +1,16 @@
+# Зміна 006 — міграція ДАНИХ (не схеми): проставити видавництва наявним 25 книгам.
+#
+# Міграцією змінюють не лише структуру, а й дані. Окремий changeSet, бо 002-seed-books
+# уже застосовано — правити його не можна (checksum).
+# Тригер FTS спрацьовує лише на UPDATE OF title/author/description, тож тут вектор не перераховується.
+databaseChangeLog:
+  - changeSet:
+      id: 006-assign-publishers
+      author: rudyk
+      changes:
+        - sql: {sql: "UPDATE books SET publisher_id = 1 WHERE id IN (13, 14, 15)"}
+        - sql: {sql: "UPDATE books SET publisher_id = 2 WHERE id IN (1, 6, 10, 17, 18)"}
+        - sql: {sql: "UPDATE books SET publisher_id = 3 WHERE id IN (2, 4, 7, 8, 9)"}
+        - sql: {sql: "UPDATE books SET publisher_id = 4 WHERE id IN (3, 5, 12, 19, 22)"}
+        - sql: {sql: "UPDATE books SET publisher_id = 5 WHERE id IN (20, 21, 23, 24)"}
+        - sql: {sql: "UPDATE books SET publisher_id = 6 WHERE id IN (11, 16, 25)"}

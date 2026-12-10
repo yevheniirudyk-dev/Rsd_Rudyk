@@ -8,3 +8,4 @@
 | ПЗ 1.5 | Тести (Mockito, `@WebMvcTest`) і глобальна обробка помилок для `Book` | [bookstore-pz15](bookstore-pz15) |
 | ПЗ 2.3 | `Book` у PostgreSQL (JPA + Liquibase), пагінація і сортування, VIEW і функція | [bookstore-pz23](bookstore-pz23) |
 | ПЗ 2.5 | Повнотекстовий пошук (tsvector, GIN, тригер, `ts_rank`), фільтри, N+1 і `@EntityGraph`, `@DataJpaTest` + Testcontainers | [bookstore-pz25](bookstore-pz25) |
+| ПЗ 2.6 | MongoDB: рецензії на книги (`@Document`, `MongoRepository`, вкладені документи), polyglot persistence, Testcontainers | [bookstore-pz26](bookstore-pz26) |
